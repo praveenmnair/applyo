@@ -1,0 +1,42 @@
+{
+  "name": "applyo-mcp-server",
+  "version": "0.1.0",
+  "description": "Applyo as a Claude connector: a free, open MCP server with job-search helpers that use only your own facts and never apply for you.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Praveen Muralidharan",
+  "homepage": "https://praveenmnair.github.io/applyo/",
+  "repository": "https://github.com/praveenmnair/applyo",
+  "bin": {
+    "applyo-mcp-server": "dist/node.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "sync": "python3 scripts/sync_playbooks.py",
+    "build": "tsc",
+    "start": "node dist/node.js",
+    "start:http": "TRANSPORT=http node dist/node.js",
+    "smoke": "tsx scripts/smoke.ts",
+    "test": "tsx scripts/unit.ts",
+    "dev:worker": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "fflate": "^0.8.2",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.0.0"
+  }
+}

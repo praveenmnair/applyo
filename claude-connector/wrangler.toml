@@ -1,0 +1,13 @@
+# Cloudflare Workers settings for the Applyo connector.
+name = "applyo-mcp"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Privacy: no request logs, no traces, no storage bindings (no KV, D1, R2 or Durable Objects).
+[observability]
+enabled = false
+
+[observability.logs]
+enabled = false
+invocation_logs = false
