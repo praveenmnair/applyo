@@ -84,6 +84,15 @@ A bar at the bottom of every screen has **Undo** and **Redo** (also Ctrl+Z and C
 
 Everything is saved only in the visitor's own browser. Nothing is sent anywhere unless they turn on AI boost, and then only to Anthropic, for the request they asked for.
 
+## Use Applyo inside Claude
+
+Applyo also comes as a Claude plugin with five skills: job match, tailor résumé, cover letter, Easy Apply answer kit and interview prep. They follow the same rules as Applyo: only your own facts, honest fit scores, and you always apply yourself.
+
+- **Claude app (web or desktop):** download a skill file from the [plugin's zips folder](claude-plugin/zips), then in Claude open **Customize > Skills**, tap **+**, **Create skill**, **Upload a skill**.
+- **Claude Code:** run `/plugin marketplace add praveenmnair/applyo`, then `/plugin install applyo@applyo`.
+
+Full details are in the [plugin's README](claude-plugin/README.md).
+
 ## Files
 
 | File | What it is |
