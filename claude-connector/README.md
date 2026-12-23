@@ -2,7 +2,7 @@
 
 **Find it. Fit it. Land it.** Applyo's job-search helpers as a Claude connector (a remote MCP server).
 
-> **Coming soon.** The connector is built and tested, and its public address isn't live yet. Until then you can run it yourself (see below) or use the [Claude plugin](../claude-plugin).
+**Connector address:** `https://applyo-mcp.praveenmnair.workers.dev/mcp`
 
 [Applyo](https://praveenmnair.github.io/applyo/) is a free job-search helper. The [Claude plugin](../claude-plugin) gives Claude Applyo's rules as skills. This connector adds **tools**: repeatable checks that run the same way every time, so Claude's answers rest on evidence, not guesswork.
 
@@ -36,7 +36,7 @@ How the matching avoids common mistakes:
 
 ## Add it to Claude
 
-You need the connector's address, which ends in `/mcp` (shown on the connector's home page once it's online).
+You need the connector's address: `https://applyo-mcp.praveenmnair.workers.dev/mcp`
 
 1. On claude.ai or the Claude desktop app, open **Customize > Connectors**.
 2. Choose **Add custom connector**.
@@ -45,7 +45,7 @@ You need the connector's address, which ends in `/mcp` (shown on the connector's
 
 The Free plan allows one custom connector. On Team and Enterprise plans, an Owner adds it for the organisation.
 
-**Claude Code:** `claude mcp add --transport http applyo https://YOUR-ADDRESS/mcp`
+**Claude Code:** `claude mcp add --transport http applyo https://applyo-mcp.praveenmnair.workers.dev/mcp`
 
 **On your own computer (no internet server):** build it (below), then add `node /path/to/dist/node.js` as a stdio server in Claude Desktop or Claude Code.
 
