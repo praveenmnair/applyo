@@ -1,0 +1,23 @@
+{
+  "name": "applyo",
+  "displayName": "Applyo",
+  "description": "Applyo's job-search helpers inside Claude: check your fit for a job, tailor your résumé, write a cover letter, get an Easy Apply answer kit and prepare for interviews. Uses only your own facts and never applies for you.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Praveen Muralidharan"
+  },
+  "homepage": "https://praveenmnair.github.io/applyo/",
+  "repository": "https://github.com/praveenmnair/applyo",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "job-search",
+    "resume",
+    "cv",
+    "cover-letter",
+    "ats",
+    "interview",
+    "career",
+    "easy-apply"
+  ]
+}
