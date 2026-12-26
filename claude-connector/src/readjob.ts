@@ -7,6 +7,7 @@
  * Safety (so this can't be used as an open proxy):
  *  - only https links on ordinary public host names (no IP addresses, no localhost or internal names, no custom ports)
  *  - only browser calls from Applyo's own pages (CORS allow-list); other origins get 403
+ *    (opening the address directly in a tab also works, so anyone can check what it returns)
  *  - robots.txt is respected for the honest user agent below
  *  - redirects are followed by hand (at most 4), and every hop is checked again
  *  - 8 second time limit, 2 MB size limit, HTML pages only
@@ -274,6 +275,24 @@ export function fromJsonLd(html: string, url: string): ReadJob | null {
   return null;
 }
 
+/** Company name from the page's own words or, on hosted job boards, from the board's path. */
+const ATS = /(^|\.)(greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|smartrecruiters\.com|recruitee\.com|breezy\.hr|bamboohr\.com|teamtailor\.com|keka\.com|darwinbox\.in|freshteam\.com|zohorecruit\.(com|in))$/;
+export function companyGuess(html: string, url: string): string {
+  const t = decodeEntities((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [, ""])[1] || "").replace(/\s+/g, " ").trim();
+  const m = t.match(/\bat\s+([^|–—-]{2,60}?)\s*(?:[|–—-]|$)/i);
+  if (m) return m[1].trim();
+  try {
+    const u = new URL(url);
+    if (ATS.test(u.hostname)) {
+      const sub = u.hostname.split(".")[0];
+      const seg = u.pathname.split("/").filter(Boolean)[0] || "";
+      const name = /^(jobs|boards|job-boards|apply|careers|www)$/i.test(sub) ? seg : sub;
+      if (name && !/^(jobs?|o|embed|careers?)$/i.test(name)) return name.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).slice(0, 80);
+    }
+  } catch { /* ignore */ }
+  return "";
+}
+
 /* ---------------- readable page text (no JSON-LD) ---------------- */
 
 const meta = (html: string, key: string) => {
@@ -301,7 +320,7 @@ export function fromPage(html: string, url: string): ReadJob | null {
   if (WALL.test(text.slice(0, 1500)) && words < 400) return null;
   return {
     title: clip(title.replace(/\s*[|–-]\s*[^|–-]*$/, "") || title, 140),
-    company: clip(site, 100),
+    company: clip(site || companyGuess(html, url), 100),
     location: "",
     remote: false,
     salary: "",
@@ -379,6 +398,7 @@ export async function readJob(rawUrl: string): Promise<ReadResult> {
     const finalUrl = u.toString();
     const ld = fromJsonLd(html, finalUrl);
     if (ld) {
+      if (!ld.company) ld.company = clip(meta(html, "og:site_name") || companyGuess(html, finalUrl), 100);
       if (ld.description.length < 60) { const pg = fromPage(html, finalUrl); if (pg) ld.description = pg.description; }
       return { ok: true, source: "jsonld", job: ld };
     }
@@ -407,7 +427,10 @@ export async function handleReadJob(req: Request): Promise<Response> {
   const json = (body: ReadResult | { ok: false; reason: string }, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...BASE_HEADERS, ...cors } });
   if (req.method === "OPTIONS") return new Response(null, { status: okOrigin ? 204 : 403, headers: { ...cors, "Cache-Control": "no-store" } });
   if (req.method !== "GET") return json({ ok: false, reason: "error" }, 405);
-  if (!okOrigin) return json({ ok: false, reason: "origin" }, 403);
+  // Other web pages can't use this (no CORS for them). Opening the address directly in a browser tab
+  // shows the same JSON, which is handy for checking a link and gives nothing a script couldn't fake anyway.
+  const directVisit = !origin && req.headers.get("Sec-Fetch-Mode") === "navigate";
+  if (!okOrigin && !directVisit) return json({ ok: false, reason: "origin" }, 403);
   const ip = req.headers.get("CF-Connecting-IP") || "local";
   if (!rateOk(ip)) return json({ ok: false, reason: "rate" }, 429);
   const target = new URL(req.url).searchParams.get("url") || "";
