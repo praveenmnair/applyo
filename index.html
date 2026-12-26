@@ -2932,7 +2932,7 @@ function quickFit(j){
     return {r,ev:ok?best.slice(0,180):"",gap:ok?(miss.length?["not_shown",{w:miss.join(", ")}]:["none_"]):["no_line"]};
   });
   const verdict=score>=7.5?"v_strong":score>=6?"v_good":score>=4?"v_stretch":"v_weak";
-  return {v:2,score,verdict,matched,missing,notes,table,at:isoToday()};
+  return {v:3,score,verdict,matched,missing,notes,table,at:isoToday()};
 }
 
 /* ======== job search links ======== */
@@ -3353,7 +3353,7 @@ function fitView(f,ai){
   ${ai&&arr(f.gaps).length?`<div class="label">${esc(t("gaps_prep"))}</div><ul>${arr(f.gaps).map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}`;
 }
 function vDetail(j){
-  if((!j.fit||j.fit.v!==2)&&j.text)j.fit=quickFit(j);
+  if((!j.fit||j.fit.v!==3)&&j.text)j.fit=quickFit(j);
   const apply=safeUrl(j.url),f=j.fit;
   return `<button class="back" id="back">${esc(t(S.step==="apps"?"back_apps":"back_jobs"))}</button>
   <section class="detail">
