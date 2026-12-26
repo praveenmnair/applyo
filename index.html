@@ -207,7 +207,7 @@ button:active:not(:disabled),.btn:active{transform:scale(.96)}
 .empty-art svg{width:120px;height:90px}
 #toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:30;max-width:min(92vw,520px);text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:29;overflow:clip}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:29;overflow:hidden;overflow:clip;contain:strict}
 .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.5s ease-in forwards}
 @keyframes fall{to{transform:translateY(105dvh) rotate(720deg);opacity:.9}}
 .progress{height:6px;background:var(--c14);border-radius:99px;overflow:clip;margin-top:14px}
@@ -2920,12 +2920,14 @@ function quickFit(j){
   const need=ym?+ym[1]:0,have=resumeYears();
   if(need&&have){if(have<need){score-=1;notes.push(["yrs_short",{need,have}])}else notes.push(["yrs_ok",{need,have}])}
   score=Math.round(Math.max(0,Math.min(10,score))*10)/10;
-  const lines=resumeLines().filter(l=>(l.match(/,/g)||[]).length<4).map(l=>({l,s:new Set(stems(l).filter(w=>!STOP.has(w)&&w.length>2))}));
+  /* skill lists ("Zendesk, Freshdesk, Google Sheets…") count as evidence too; for them only the matching items are shown */
+  const lines=resumeLines().map(l=>({l,list:(l.match(/,/g)||[]).length>=4,s:new Set(stems(l).filter(w=>!STOP.has(w)&&w.length>2))}));
   const table=reqLines(j.text||"").map(r=>{
     const rs=[...new Set(stems(r).filter(w=>!STOP.has(w)&&!GENERIC.has(w)&&w.length>2))];
-    let best=null,bs=0;
-    for(const x of lines){const n=rs.filter(w=>x.s.has(w)).length;if(n>bs){bs=n;best=x.l}}
-    const ok=rs.length&&bs>=2&&bs/rs.length>=0.25;
+    let best=null,bs=0,bx=null,bk=0;
+    for(const x of lines){const n=rs.filter(w=>x.s.has(w)).length,k=n-(x.list?.5:0);if(n&&k>bk){bk=k;bs=n;bx=x;best=x.l}}
+    if(bx&&bx.list){const its=bx.l.replace(/^[^:]{1,30}:\s*/,"").split(/\s*[,;|]\s*/).filter(it=>stems(it).some(w=>rs.includes(w)));if(its.length)best=its.join(", ")}
+    const ok=rs.length&&bs>=Math.min(2,rs.length)&&bs/rs.length>=0.25;
     const miss=rs.filter(w=>!hay.includes(w)).slice(0,4);
     return {r,ev:ok?best.slice(0,180):"",gap:ok?(miss.length?["not_shown",{w:miss.join(", ")}]:["none_"]):["no_line"]};
   });
@@ -3014,7 +3016,7 @@ function confetti(){
   if(RM())return;
   const box=document.createElement("div");box.className="confetti";
   const cols=["#ff5c39","#d9ff4a","#ffd23f","#2bd9a0","#ffffff"];
-  for(let i=0;i<46;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%cols.length];p.style.animationDelay=(Math.random()*.35)+"s";p.style.transform=`rotate(${Math.random()*180}deg)`;box.appendChild(p)}
+  for(let i=0;i<46;i++){const p=document.createElement("i");p.style.left=(Math.random()*94+1).toFixed(1)+"%";p.style.background=cols[i%cols.length];p.style.animationDelay=(Math.random()*.35)+"s";p.style.transform=`rotate(${Math.random()*180}deg)`;box.appendChild(p)}
   document.body.appendChild(box);setTimeout(()=>box.remove(),2200);
 }
 function celebrate(key,txt,always){
