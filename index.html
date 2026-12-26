@@ -3728,8 +3728,8 @@ function parseJob(raw){
   const url=(text.match(/https?:\/\/[^\s<>"')]+/)||[""])[0];
   const lab=re=>{for(const l of lines.slice(0,80)){const m=l.match(re);if(m&&m[1].trim())return m[1].trim().slice(0,120)}return ""};
   let role=lab(/^(?:job\s*title|title|position|role|designation|opening)\s*[:\-–]\s*(.+)$/i);
-  let company=lab(/^(?:company(?:\s*name)?|employer|organi[sz]ation|hiring (?:company|organi[sz]ation))\s*[:\-–]\s*(.+)$/i);
-  let city=lab(/^(?:location|job location|work location|city|place of work|based in)\s*[:\-–]\s*(.+)$/i);
+  let company=lab(/^(?:company(?:\s*name)?|employer|organi[sz]ation|hiring (?:company|organi[sz]ation))\s*(?::|[-–](?![A-Za-z]))\s*(.+)$/i);
+  let city=lab(/^(?:location|job location|work location|city|place of work|based in)\s*(?::|[-–](?![A-Za-z]))\s*(.+)$/i);
   let salary=lab(/^(?:salary|ctc|pay|compensation|package|salary range|pay range|stipend)\s*[:\-–]\s*(.+)$/i);
   const TITLE=/\b(manager|engineer|developer|analyst|executive|lead|associate|specialist|consultant|officer|coordinator|director|head|intern|trainee|designer|architect|administrator|supervisor|representative|agent|scientist|accountant|assistant|advisor|technician|teacher|nurse|programmer|tester|writer|editor|recruiter|partner)\b/i;
   const NOISE=/https?:|^(apply|save|share|easy apply|promoted|report|follow|message|see more|show more|about the job|about us|home|jobs|sign in|join now)\b|\bago\b|applicants|clicked apply|reposted/i;
@@ -3738,7 +3738,7 @@ function parseJob(raw){
   let headIdx=-1;
   for(let i=0;i<Math.min(lines.length,30);i++){const l=lines[i];if(l.length<=90&&!NOISE.test(l)&&!SITE.test(l)&&!/:\s/.test(l)&&(roleSet.has(l.toLowerCase())||TITLE.test(l))){headIdx=i;break}}
   if(headIdx>=0&&(!role||lines[headIdx].toLowerCase().includes(role.toLowerCase())))role=lines[headIdx];
-  if(!company&&role){let i=lines.indexOf(role);if(i<0)i=headIdx;for(const l of lines.slice(i+1,i+4)){const m=l.match(/^(.{2,60}?)\s*[·•|]\s*/);if(m&&!TITLE.test(m[1])){company=m[1].trim();break}if(l.length<=60&&!TITLE.test(l)&&!/\d/.test(l)&&!NOISE.test(l)&&!SITE.test(l)){company=l;break}}}
+  if(!company&&role){let i=lines.indexOf(role);if(i<0)i=headIdx;for(const l of lines.slice(i+1,i+4)){const m=l.match(/^(.{2,60}?)\s*[·•|]\s*/);if(m&&!TITLE.test(m[1])){company=m[1].trim();break}if(l.length<=60&&!TITLE.test(l)&&!/\d/.test(l)&&!NOISE.test(l)&&!SITE.test(l)&&!/,\s*[A-Z]{2}$|^remote\b|\b(hybrid|on-?site)\b/i.test(l)&&!placeHit(l.split(",")[0])){company=l;break}}}
   if(!company){const m=text.match(/\b(?:at|join)\s+([A-Z][\w&.\- ]{1,40}?)(?:[,.!]|\s+(?:is|we|as|in|and)\b)/);if(m)company=m[1].trim()}
   if(!city){
     outer:for(const l of lines.slice(0,40)){const low=l.toLowerCase();
