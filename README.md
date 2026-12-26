@@ -1,10 +1,25 @@
+<p align="center"><img src="logos/final/applyo-logo-light.svg" alt="Applyo logo" width="300"></p>
+
 # Applyo
 
-**Find it. Fit it. Land it.**
+**Find it. Fit it. Land it.** A free job-search helper that works in any browser, on a phone too. No sign-up, no server, no tracking.
 
-![Applyo logo](logos/final/applyo-logo-light.svg)
+[![Try Applyo free](https://img.shields.io/badge/Try_Applyo-free,_no_sign--up-F26B1D?style=for-the-badge)](https://praveenmnair.github.io/applyo/)
+[![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Applyo&connectorUrl=https%3A%2F%2Fapplyo-mcp.praveenmnair.workers.dev%2Fmcp)
 
-A free job search helper that anyone can use in a normal web browser. No sign-up, no server, no tracking.
+<!-- DEMO VIDEO: paste the video link GitHub gives you here, on its own line. Keep the video under 10 MB. -->
+
+### What it does
+
+1. Add your résumé and the jobs and cities you want. Applyo opens fresh searches on LinkedIn, Naukri, Indeed and 20+ other job sites.
+2. Paste any job post to get an honest fit score, the skills you already show and the ones you're missing.
+3. Get a résumé shaped for that job from your own lines, a cover letter and interview practice. Then you apply yourself.
+
+Your résumé stays in your browser. Applyo never applies for you, and it's free and open source (MIT).
+
+Found a bug or have an idea? [Open an issue](https://github.com/praveenmnair/applyo/issues) or use **Share feedback** inside the app.
+
+## Everything Applyo does
 
 - Pick the jobs and places you want, from long searchable lists.
 - Add your résumé (PDF, Word or text) and, if you like, your LinkedIn PDF. The file is read inside the browser.
@@ -120,7 +135,7 @@ The language button lists 116 languages, searchable by name in English or in the
 - With neither, the page stays in English and suggests the browser's Translate option.
 Applyo picks up the browser's language automatically when it's built in or already translated, and offers to switch otherwise. Languages for the places someone picks are suggested first, after English.
 
-## Put it on the web for free with GitHub Pages
+## Host your own copy for free with GitHub Pages
 
 You need about 10 minutes and no coding. You can do it from a computer or a phone browser.
 
@@ -129,22 +144,22 @@ You need about 10 minutes and no coding. You can do it from a computer or a phon
 1. Download the three files (`index.html`, `README.md`, `LICENSE`), plus the `logos` folder if you like, to your computer.
 2. Go to **github.com** and sign up for a free account, or sign in.
 3. Click **+** at the top right, then **New repository**.
-4. Name it `open-job-studio`, choose **Public**, and click **Create repository**. (Public is needed for free GitHub Pages. Anyone can see the code, but never anyone's résumé: that stays in each visitor's own browser.)
+4. Name it `applyo`, choose **Public**, and click **Create repository**. (Public is needed for free GitHub Pages. Anyone can see the code, but never anyone's résumé: that stays in each visitor's own browser.)
 5. On the new page, click **uploading an existing file**.
 6. Drag the three files into the box, then click **Commit changes**.
 7. Click **Settings** (top of the repository), then **Pages** in the left menu.
 8. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Set **Branch** to **main** and the folder to **/ (root)**, then click **Save**.
-9. Wait one or two minutes and refresh the page. A link appears at the top: `https://YOUR-USERNAME.github.io/open-job-studio/`
+9. Wait one or two minutes and refresh the page. A link appears at the top: `https://YOUR-USERNAME.github.io/applyo/`
 10. Open the link and try **Try with a sample person**. Share the link with anyone.
 
 ### On a phone
 
 1. Save the three files to your phone (iPhone: **Files** app; Android: **Downloads**).
 2. Open **github.com** in Safari or Chrome and sign in. If you see a cut-down mobile page, open the browser menu and choose **Request desktop site**.
-3. Tap **+**, then **New repository**. Name it `open-job-studio`, choose **Public**, and tap **Create repository**.
+3. Tap **+**, then **New repository**. Name it `applyo`, choose **Public**, and tap **Create repository**.
 4. Tap **uploading an existing file**, then **choose your files**, pick the three files, and tap **Commit changes**.
 5. Tap **Settings**, then **Pages**. Set **Source** to **Deploy from a branch**, **Branch** to **main**, folder **/ (root)**, and tap **Save**.
-6. Wait one or two minutes, refresh, and open the link shown: `https://YOUR-USERNAME.github.io/open-job-studio/`
+6. Wait one or two minutes, refresh, and open the link shown: `https://YOUR-USERNAME.github.io/applyo/`
 7. Tip: in Safari, tap **Share**, then **Add to Home Screen** to open it like an app.
 
 ### Updating it later
