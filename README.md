@@ -7,7 +7,7 @@
 [![Try Applyo free](https://img.shields.io/badge/Try_Applyo-free,_no_sign--up-F26B1D?style=for-the-badge)](https://praveenmnair.github.io/applyo/)
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Applyo&connectorUrl=https%3A%2F%2Fapplyo-mcp.praveenmnair.workers.dev%2Fmcp)
 
-<!-- DEMO VIDEO: paste the video link GitHub gives you here, on its own line. Keep the video under 10 MB. -->
+<p align="center"><a href="docs/applyo-demo.mp4"><img src="docs/applyo-demo.gif" alt="Applyo in 30 seconds: search job sites, check your fit, shape your résumé, apply yourself" width="360"></a><br><sub>30-second demo with a made-up sample candidate. Tap it for the full-quality video.</sub></p>
 
 ### What it does
 
