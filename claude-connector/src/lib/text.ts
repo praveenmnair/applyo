@@ -257,21 +257,35 @@ export function experienceYears(text: string, now = new Date()): Experience {
   const ranges = workDateRanges(text, now);
   const fromDates = totalYears(ranges);
 
+  // A total the résumé states: "13+ years" anywhere (the plus marks a total), or "N years of … experience".
+  let stated: number | undefined;
+  const flat = clean(text);
+  for (const m of flat.matchAll(/(\d{1,2})\s*\+\s*(?:years?|yrs?)\b/gi)) stated = Math.max(stated ?? 0, Number(m[1]));
+  for (const m of flat.matchAll(/(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:[a-z/&-]+\s+){0,4}?(?:experience|exp\b)/gi)) {
+    stated = Math.max(stated ?? 0, Number(m[1]));
+  }
+
+  // A role given only as a length: an employer or title, then "N years" with no plus, e.g.
+  // "Sutherland Global Services 9 years" or "Sutherland Global Services (9 years), Amazon Seller Support".
   const durations: { years: number; raw: string }[] = [];
+  let first = true;
   for (const line of workLines(text)) {
     for (const seg of line.split(/(?<=[.;])\s+|\s+[|•]\s+/)) {
       const t = seg.trim().replace(/[.;]$/, "");
-      if (t.length > 90 || findDateRanges(t, now).length) continue;
-      const m = t.match(/^[^()]{2,70}?[\s,–-]+\(?(\d{1,2}(?:\.\d)?)\+?\s*(?:years?|yrs?)\)?$/i);
-      if (m && !/\b(experience|exp|over|across|in the|past|last|total)\b/i.test(t)) durations.push({ years: Number(m[1]), raw: t });
+      const isHeadline = first;
+      first = false;
+      if (!t || isHeadline || t.length > 120 || findDateRanges(t, now).length) continue;
+      const m = t.match(/^([A-Z][^()]{1,70}?)[\s,–-]+\(?(\d{1,2}(?:\.\d)?)\s*(?:years?|yrs?)\)?(?=$|[\s,;–-])(?![\s]*\+)/);
+      if (!m) continue;
+      const who = m[1].trim();
+      const words = who.split(/\s+/);
+      if (words.length > 8) continue;
+      if (/\b(experience|exp|over|across|in the|past|last|total|with|of|for|led|managed|worked|since)\b/i.test(who)) continue;
+      if (!words.some(w => /^[A-Z]/.test(w))) continue;
+      durations.push({ years: Number(m[2]), raw: t });
     }
   }
-  const fromDurations = Math.round(durations.reduce((s, d) => s + d.years, 0) * 10) / 10;
-
-  let stated: number | undefined;
-  for (const m of clean(text).matchAll(/(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:[a-z/&-]+\s+){0,4}?(?:experience|exp\b)/gi)) {
-    stated = Math.max(stated ?? 0, Number(m[1]));
-  }
+  const fromDurations = Math.round(durations.reduce((sum, d) => sum + d.years, 0) * 10) / 10;
 
   const counted = Math.round((fromDates + fromDurations) * 10) / 10;
   const years = Math.max(counted, stated ?? 0);

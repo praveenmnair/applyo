@@ -1,6 +1,6 @@
 {
   "name": "applyo-mcp-server",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Applyo as a Claude connector: a free, open MCP server with job-search helpers that use only your own facts and never apply for you.",
   "type": "module",
   "license": "MIT",

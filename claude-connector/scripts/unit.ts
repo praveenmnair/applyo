@@ -59,6 +59,17 @@ ok("experience: the résumé line the live connector missed, on one line or many
   assert.equal(flat.years, 13.6, flat.note);
 });
 
+ok("experience: headline '13+ years' is a stated total, not a role length (live test text)", () => {
+  const r = "Operations Manager, 13+ years. Assistant Manager Operations, Northern Base AI Labs, Jun 2022 - Dec 2026. Led delivery for 55 global clients. Sutherland Global Services 9 years, Amazon Seller Support.";
+  const e = experienceYears(r, today);
+  assert.equal(e.stated_in_resume, 13);
+  assert.equal(e.from_dates, 4.6);
+  assert.equal(e.from_role_durations, 9, JSON.stringify(e.role_durations));
+  assert.equal(e.years, 13.6, e.note);
+  // a title with "N+ years" alone, and sentences about results, never count as roles
+  assert.equal(experienceYears("EXPERIENCE\nTeam Lead, 5+ years\nLed a team for 3 years across 4 clients", today).from_role_durations, 0);
+});
+
 ok("experience: 'Formerly … (June 2022 – June 2026)' overlap counted once; stated total used when higher", () => {
   const r = "EXPERIENCE\nAssistant Manager – Operations | Northern Base AI Labs | Jun 2022 - Dec 2026\nFormerly Vision Group Retail (June 2022 – June 2026)\nTeam Lead | Sutherland Global Services | February 2013 – May 2022\n• Kept attrition below 3% from June 2020 to June 2021.\nEDUCATION\nMBA, PSN College, 2025 – 2027\nB.E., KCET, 2008–2012";
   const e = experienceYears(r, today);

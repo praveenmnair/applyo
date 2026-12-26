@@ -14,7 +14,7 @@ import { buildSearchLinks } from "./lib/searchlinks.js";
 import { PRIVACY_MD } from "./privacy.js";
 
 export const SERVER_NAME = "applyo-mcp-server";
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 const MAX_TEXT = 40_000;
 const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
