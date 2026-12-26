@@ -159,58 +159,138 @@ export function words(text: string): number {
 
 const MONTHS: Record<string, number> = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 
-/** Finds date ranges such as "Jun 2022 – Present", "2014 - 2022" or "06/2016 to 05/2022". */
-export function findDateRanges(text: string, now = new Date()): { start: Date; end: Date; raw: string }[] {
-  const d = "(?:(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?|(\\d{1,2})[/.-])\\s*)?((?:19|20)\\d{2})";
-  const re = new RegExp(`${d}\\s*(?:-|–|—|to|till|until)\\s*(?:${d}|(present|current|now|till date|to date|date))`, "gi");
-  const out: { start: Date; end: Date; raw: string }[] = [];
+export interface DateRange {
+  start: Date;
+  end: Date;
+  raw: string;
+}
+
+const DASH = "(?:-|–|—|‐|‑|‒|−|~|to|till|until|through|thru)";
+const ONE_DATE = "(?:(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?,?|(\\d{1,2})[/.-])\\s*)?((?:19|20)\\d{2}|'\\d{2})";
+const OPEN_END = "(present|current(?:ly)?|now|ongoing|till date|to date|till now|date)";
+
+/**
+ * Finds date ranges such as "Jun 2022 - Dec 2026", "June 2022 – Present", "2014 - 2022", "06/2016 to 05/2022",
+ * "Sept. 2019 — Current" or "Jan '20 – Mar '22". Any dash, spaced or not, and "to/till/until" all work.
+ */
+export function findDateRanges(text: string, now = new Date()): DateRange[] {
+  const re = new RegExp(`${ONE_DATE}\\s*${DASH}\\s*(?:${ONE_DATE}|${OPEN_END})`, "gi");
+  const out: DateRange[] = [];
   for (const m of clean(text).matchAll(re)) {
     const start = toDate(m[1], m[2], m[3], 0);
     let end = m[7] ? now : toDate(m[4], m[5], m[6], 11);
     if (end && end > now) end = now;
-    if (start && end && end >= start && start <= now) out.push({ start, end, raw: m[0] });
+    if (start && end && end >= start && start <= now) out.push({ start, end, raw: m[0].trim() });
   }
   return out;
 }
 
 function toDate(mon: string | undefined, num: string | undefined, year: string | undefined, fallbackMonth: number): Date | null {
   if (!year) return null;
+  const y = year.startsWith("'") ? 2000 + Number(year.slice(1)) : Number(year);
   let month = fallbackMonth;
   if (mon) month = MONTHS[mon.slice(0, 3).toLowerCase()] ?? fallbackMonth;
   else if (num && Number(num) >= 1 && Number(num) <= 12) month = Number(num) - 1;
-  return new Date(Number(year), month, 1);
+  return new Date(y, month, 1);
 }
 
-/** Date ranges from work sections only: education, projects, certifications and achievements are left out. */
-export function workDateRanges(text: string, now = new Date()): { start: Date; end: Date; raw: string }[] {
-  const lines = clean(text).split("\n");
-  const out: { start: Date; end: Date; raw: string }[] = [];
+const SKIP_SECTION = /(education|academic|qualification|certific|course|training|project|achievement|award|accomplishment|interest|publication|volunteer|reference)/;
+const WORK_SECTION = /(experience|employment|work history|career history|professional|career summary|summary|profile)/;
+/** All-caps section names that a pasted, flattened résumé often has in the middle of a line. */
+const INLINE_HEADING = /\s(?=(?:PROFESSIONAL |WORK |CAREER )?(?:EXPERIENCE|EMPLOYMENT HISTORY|WORK HISTORY|EDUCATION|ACADEMIC|CERTIFICATIONS?|PROJECTS|KEY ACHIEVEMENTS|ACHIEVEMENTS|AWARDS|SKILLS|CORE SKILLS|SUMMARY|PROFILE)\b[\s:])/g;
+
+/** Splits résumé text into lines that belong to work sections (or to no named section). */
+function workLines(text: string): string[] {
+  const lines = clean(text).replace(INLINE_HEADING, "\n").split("\n");
+  const out: string[] = [];
   let skip = false;
-  let buf: string[] = [];
-  const flush = () => {
-    if (!skip && buf.length) out.push(...findDateRanges(buf.join("\n"), now));
-    buf = [];
-  };
   for (const line of lines) {
-    const t = line.trim();
-    if (isHeading(t)) {
-      const h = t.replace(/[:\s]+$/, "").toLowerCase();
-      if (/(education|academic|qualification|certific|course|training|project|achievement|award|accomplishment|interest|publication|volunteer)/.test(h)) {
-        flush();
-        skip = true;
-        continue;
-      }
-      if (/(experience|employment|work history|career history|professional)/.test(h)) {
-        flush();
-        skip = false;
-        continue;
-      }
+    let t = line.trim();
+    const head = t.match(/^([A-Za-z][A-Za-z &/]{2,40}?)(?::|\s{1,}(?=[A-Z0-9]))/);
+    const asHeading = isHeading(t) ? t : head && /^[A-Z &/]+$/.test(head[1].trim()) ? head[1] : "";
+    if (asHeading) {
+      const h = asHeading.replace(/[:\s]+$/, "").toLowerCase();
+      if (SKIP_SECTION.test(h)) skip = true;
+      else if (WORK_SECTION.test(h)) skip = false;
+      if (isHeading(t)) continue;
+      t = t.slice(asHeading.length).trim();
     }
-    // Ranges inside long prose ("from June 2020 to June 2021") describe results, not jobs
-    if (t.length <= 140) buf.push(t);
+    if (!skip && t) out.push(t);
   }
-  flush();
   return out;
+}
+
+/**
+ * Date ranges from work sections only: education, projects, certifications and achievements are left out,
+ * and so are ranges inside a sentence about a result ("from June 2020 to June 2021").
+ */
+export function workDateRanges(text: string, now = new Date()): DateRange[] {
+  const out: DateRange[] = [];
+  for (const line of workLines(text)) {
+    for (const r of findDateRanges(line, now)) {
+      const before = line.slice(0, line.indexOf(r.raw)).toLowerCase();
+      if (/\b(from|between|during|since)\s*$/.test(before)) continue;
+      out.push(r);
+    }
+  }
+  return out;
+}
+
+export interface Experience {
+  /** Best estimate: the larger of the counted years and the total the résumé states. */
+  years: number;
+  from_dates: number;
+  from_role_durations: number;
+  stated_in_resume?: number;
+  date_ranges: string[];
+  role_durations: string[];
+  note: string;
+}
+
+/**
+ * Works out total experience from a résumé:
+ *  - date ranges in work sections, overlapping roles counted once;
+ *  - roles given only as a length ("Sutherland Global Services 9 years") added on top;
+ *  - a stated total ("13+ years of experience") used when it's higher.
+ */
+export function experienceYears(text: string, now = new Date()): Experience {
+  const ranges = workDateRanges(text, now);
+  const fromDates = totalYears(ranges);
+
+  const durations: { years: number; raw: string }[] = [];
+  for (const line of workLines(text)) {
+    for (const seg of line.split(/(?<=[.;])\s+|\s+[|•]\s+/)) {
+      const t = seg.trim().replace(/[.;]$/, "");
+      if (t.length > 90 || findDateRanges(t, now).length) continue;
+      const m = t.match(/^[^()]{2,70}?[\s,–-]+\(?(\d{1,2}(?:\.\d)?)\+?\s*(?:years?|yrs?)\)?$/i);
+      if (m && !/\b(experience|exp|over|across|in the|past|last|total)\b/i.test(t)) durations.push({ years: Number(m[1]), raw: t });
+    }
+  }
+  const fromDurations = Math.round(durations.reduce((s, d) => s + d.years, 0) * 10) / 10;
+
+  let stated: number | undefined;
+  for (const m of clean(text).matchAll(/(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:[a-z/&-]+\s+){0,4}?(?:experience|exp\b)/gi)) {
+    stated = Math.max(stated ?? 0, Number(m[1]));
+  }
+
+  const counted = Math.round((fromDates + fromDurations) * 10) / 10;
+  const years = Math.max(counted, stated ?? 0);
+  const parts: string[] = [];
+  if (fromDates) parts.push(`${fromDates} years from ${ranges.length} work date range${ranges.length === 1 ? "" : "s"} (overlaps counted once)`);
+  if (fromDurations) parts.push(`${fromDurations} years from role${durations.length === 1 ? "" : "s"} given only as a length`);
+  if (stated !== undefined) parts.push(`the résumé itself says ${stated}+ years`);
+  const note = years
+    ? `About ${years} years: ${parts.join("; ")}.`
+    : "No work dates or stated years found in the résumé, so total experience couldn't be worked out.";
+  return {
+    years,
+    from_dates: fromDates,
+    from_role_durations: fromDurations,
+    ...(stated !== undefined ? { stated_in_resume: stated } : {}),
+    date_ranges: ranges.map(r => r.raw),
+    role_durations: durations.map(d => d.raw),
+    note
+  };
 }
 
 /** Total years covered by the date ranges, counting overlapping roles once. */

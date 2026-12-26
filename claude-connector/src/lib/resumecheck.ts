@@ -2,7 +2,7 @@
  * ATS readiness check for a résumé's text: things applicant tracking systems and recruiters trip on.
  * Every finding says how to fix it. It never rewrites the résumé or adds facts.
  */
-import { joinBrokenLines, stripBullet, isHeading, words, findDateRanges, workDateRanges, totalYears, clean, shorten } from "./text.js";
+import { joinBrokenLines, stripBullet, isHeading, words, findDateRanges, experienceYears, clean, shorten } from "./text.js";
 
 export interface Check {
   id: string;
@@ -126,7 +126,7 @@ export function checkResume(resumeText: string, today = new Date()): ResumeCheck
     word_count: wc,
     bullet_count: bullets.length,
     bullets_with_numbers_percent: pct,
-    years_from_dates: totalYears(workDateRanges(text, today)),
+    years_from_dates: experienceYears(text, today).years,
     sections_found: found,
     checks
   };

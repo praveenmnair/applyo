@@ -5,7 +5,7 @@
  */
 import { SKILLS, skillForms } from "./keywords.js";
 import { scanJobPost, findForm, type JobScan } from "./jobpost.js";
-import { joinBrokenLines, stripBullet, shorten, termRegex, workDateRanges, totalYears, clean } from "./text.js";
+import { joinBrokenLines, stripBullet, shorten, termRegex, experienceYears, clean } from "./text.js";
 
 export interface FitRow {
   skill: string;
@@ -25,7 +25,7 @@ export interface FitResult {
   nice_total: number;
   capped_reason?: string;
   rows: FitRow[];
-  experience: { resume_years: number; years_asked?: number; note: string };
+  experience: { resume_years: number; years_asked?: number; from_dates: number; from_role_durations: number; stated_in_resume?: number; note: string };
   warnings: string[];
   resume_lines_rejoined: number;
   job: Pick<JobScan, "title" | "company" | "location" | "work_mode" | "salary" | "closing_date">;
@@ -73,13 +73,14 @@ export function keywordFit(
   let capped: string | undefined;
 
   // Experience
-  const resumeYears = totalYears(workDateRanges(resumeText, today));
+  const exp = experienceYears(resumeText, today);
+  const resumeYears = exp.years;
   const asked = scan.years_asked?.min;
-  let expNote = resumeYears ? `About ${resumeYears} years from the dates in the résumé (overlapping roles counted once).` : "No date ranges found in the résumé, so total experience couldn't be worked out.";
+  let expNote = exp.note;
   if (asked !== undefined && resumeYears) {
     if (resumeYears + 0.5 < asked) {
       expNote += ` The job asks for ${asked}+ years.`;
-      if (asked - resumeYears >= 2) capped = `The job asks for ${asked}+ years and the résumé dates show about ${resumeYears}.`;
+      if (asked - resumeYears >= 2) capped = `The job asks for ${asked}+ years and the résumé shows about ${resumeYears}.`;
     } else expNote += ` Meets the ${asked}+ years asked.`;
   }
 
@@ -126,7 +127,14 @@ export function keywordFit(
     nice_total: nice.length,
     ...(capped ? { capped_reason: capped } : {}),
     rows,
-    experience: { resume_years: resumeYears, ...(asked !== undefined ? { years_asked: asked } : {}), note: expNote },
+    experience: {
+      resume_years: resumeYears,
+      ...(asked !== undefined ? { years_asked: asked } : {}),
+      from_dates: exp.from_dates,
+      from_role_durations: exp.from_role_durations,
+      ...(exp.stated_in_resume !== undefined ? { stated_in_resume: exp.stated_in_resume } : {}),
+      note: expNote
+    },
     warnings,
     resume_lines_rejoined: joined,
     job: { title: scan.title, company: scan.company, location: scan.location, work_mode: scan.work_mode, salary: scan.salary, closing_date: scan.closing_date },

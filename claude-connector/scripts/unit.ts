@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { scanJobPost } from "../src/lib/jobpost.js";
 import { keywordFit } from "../src/lib/fit.js";
 import { checkResume } from "../src/lib/resumecheck.js";
-import { joinBrokenLines, findDateRanges, totalYears } from "../src/lib/text.js";
+import { joinBrokenLines, findDateRanges, totalYears, experienceYears } from "../src/lib/text.js";
 import { buildDocx, resumeXml } from "../src/lib/docx.js";
 import { buildSearchLinks } from "../src/lib/searchlinks.js";
 import { unzipSync, strFromU8 } from "fflate";
@@ -27,6 +27,48 @@ ok("works out years, counting overlaps once", () => {
   const r = findDateRanges("Apr 2021 – Present\nJun 2018 – Mar 2021\nJul 2016 – May 2018\nJan 2019 - Dec 2019", today);
   assert.equal(r.length, 4);
   assert.equal(totalYears(r), 10.5);
+});
+
+ok("dates: spaced hyphen, en dash, em dash, full months, Present/Current, 'to', numeric, apostrophe years", () => {
+  const formats = [
+    ["Jun 2022 - Dec 2026", 4.6],
+    ["Jun 2022 – Dec 2026", 4.6],
+    ["Jun 2022—Dec 2026", 4.6],
+    ["June 2022 - December 2026", 4.6],
+    ["Sept. 2019 – Present", 7.3],
+    ["Feb 2013 - Current", 13.9],
+    ["2014 to 2022", 9],
+    ["06/2016 - 05/2018", 2],
+    ["Jan '20 – Mar '22", 2.3]
+  ] as const;
+  for (const [f, yrs] of formats) {
+    const r = findDateRanges(`Manager, Acme | ${f}`, today);
+    assert.equal(r.length, 1, `not found: ${f}`);
+    assert.equal(totalYears(r), yrs, f);
+  }
+});
+
+ok("experience: the résumé line the live connector missed, on one line or many", () => {
+  const multi = "PROFESSIONAL SUMMARY\nOperations leader.\nEXPERIENCE\nAssistant Manager Operations, Northern Base AI Labs, Jun 2022 - Dec 2026\n• Led 78 associates.\nSutherland Global Services 9 years\nEDUCATION\nB.E., KCET, 2008 - 2012";
+  const e = experienceYears(multi, today);
+  assert.equal(e.from_dates, 4.6);
+  assert.equal(e.from_role_durations, 9);
+  assert.equal(e.years, 13.6);
+  // the same text pasted as one long line (how chat apps often send it)
+  const flat = experienceYears(multi.replace(/\n/g, " "), today);
+  assert.equal(flat.years, 13.6, flat.note);
+});
+
+ok("experience: 'Formerly … (June 2022 – June 2026)' overlap counted once; stated total used when higher", () => {
+  const r = "EXPERIENCE\nAssistant Manager – Operations | Northern Base AI Labs | Jun 2022 - Dec 2026\nFormerly Vision Group Retail (June 2022 – June 2026)\nTeam Lead | Sutherland Global Services | February 2013 – May 2022\n• Kept attrition below 3% from June 2020 to June 2021.\nEDUCATION\nMBA, PSN College, 2025 – 2027\nB.E., KCET, 2008–2012";
+  const e = experienceYears(r, today);
+  assert.equal(e.from_dates, 13.9);
+  assert.equal(e.date_ranges.length, 3);
+  assert.equal(e.years, 13.9);
+  const stated = experienceYears("SUMMARY\nOperations leader with 15+ years of experience in BPO.\nEXPERIENCE\nManager, Acme, Jan 2020 – Present", today);
+  assert.equal(stated.stated_in_resume, 15);
+  assert.equal(stated.years, 15);
+  assert.equal(experienceYears("Just a sentence with no dates at all, about a résumé.", today).years, 0);
 });
 
 ok("sample job: basics and skills from the role only", () => {
@@ -63,7 +105,7 @@ ok("keyword fit on the sample: evidence lines and score", () => {
   assert.equal(row("csat")?.status, "missing");
   assert.match(row("first contact resolution")?.resume_line ?? "", /first-contact resolution from 71% to 82%/);
   assert.equal(row("six sigma")?.status, "missing");
-  assert.ok(f.experience.resume_years >= 10 && f.experience.resume_years <= 11);
+  assert.equal(f.experience.resume_years, 10.5); // Jul 2016 to Dec 2026, roles back to back
   assert.ok(f.keyword_score > 4 && f.keyword_score < 9, `score ${f.keyword_score}`);
   assert.ok(!f.capped_reason);
 });
