@@ -34,6 +34,14 @@ How the matching avoids common mistakes:
 - Résumé bullets that a PDF split across lines are rejoined first.
 - Experience counts only work sections, and overlapping roles are counted once.
 
+### Job-link reader for the web app
+
+The same server also gives the [Applyo web app](https://praveenmnair.github.io/applyo/) one small extra: `GET /read-job?url=<job link>`. Paste a job link in Applyo and it fills in the role, company, place, salary and description for you.
+
+- Only the job link is sent, never your résumé or profile, and nothing is stored or logged.
+- It answers only Applyo's own pages, reads only ordinary public `https` addresses, follows each site's robots.txt as `ApplyoJobReader`, and has time, size and rate limits, so it can't be used as an open proxy.
+- It reads the job's structured data (schema.org `JobPosting`) when the page has it, and the page's readable text otherwise. Jobs behind a sign-in, such as LinkedIn, are not read: Applyo asks you to paste the job text instead.
+
 ## Add it to Claude
 
 You need the connector's address: `https://applyo-mcp.praveenmnair.workers.dev/mcp`
@@ -92,6 +100,7 @@ npm run sync -- /path/to/claude-plugin-build/gen.py
 src/
   server.ts        tools, prompts and resources (createServer)
   http.ts          web endpoint: /mcp, home page, /privacy, origin checks
+  readjob.ts       /read-job: the web app's job-link reader (job link only)
   worker.ts        Cloudflare Workers entry
   node.ts          local entry (stdio, or HTTP for testing)
   privacy.ts       the privacy note served by the connector

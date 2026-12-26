@@ -3,11 +3,13 @@
  *   GET  /         a short page explaining the connector and its address
  *   GET  /privacy  the privacy note
  *   POST /mcp      the MCP endpoint (Streamable HTTP, stateless)
+ *   GET  /read-job the Applyo web app's job-link reader (job link only; see readjob.ts)
  * Privacy: request bodies are never logged, and SDK diagnostics are switched off.
  */
 import { createMcpHandler, originValidationResponse } from "@modelcontextprotocol/server";
 import { createServer, VERSION } from "./server.js";
 import { PRIVACY_MD } from "./privacy.js";
+import { handleReadJob } from "./readjob.js";
 
 /** Browser origins allowed to call /mcp. Server-to-server clients such as Claude send no Origin and always pass. */
 const ALLOWED_ORIGINS = ["claude.ai", "claude.com", "www.claude.ai", "localhost", "127.0.0.1", "[::1]"];
@@ -91,6 +93,7 @@ export async function handleRequest(req: Request): Promise<Response> {
     if (req.method === "GET" && (req.headers.get("Accept") ?? "").includes("text/html")) return landing(url.origin);
     return withHeaders(await handler.fetch(req), cors);
   }
+  if (path === "/read-job") return handleReadJob(req);
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: SECURITY_HEADERS });
   if (path === "/") return landing(url.origin);
   if (path === "/privacy") return privacyPage();

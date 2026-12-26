@@ -19,7 +19,7 @@
     "start": "node dist/node.js",
     "start:http": "TRANSPORT=http node dist/node.js",
     "smoke": "tsx scripts/smoke.ts",
-    "test": "tsx scripts/unit.ts",
+    "test": "tsx scripts/unit.ts && tsx scripts/readjob.test.ts",
     "dev:worker": "wrangler dev",
     "deploy": "wrangler deploy"
   },
