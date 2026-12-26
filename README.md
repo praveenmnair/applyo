@@ -1,4 +1,4 @@
-<p align="center"><img src="logos/final/applyo-logo-light.svg" alt="Applyo logo" width="300"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="logos/final/applyo-logo-dark.svg"><img src="logos/final/applyo-logo-light.svg" alt="Applyo logo" width="320"></picture></p>
 
 # Applyo
 
