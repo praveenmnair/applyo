@@ -9,13 +9,15 @@
 
 <sub>Claude shows a warning for any connector that isn't in its directory yet. Applyo is open source, read-only and stores nothing.</sub>
 
-<p align="center"><a href="docs/applyo-demo.mp4"><img src="docs/applyo-demo.gif" alt="Applyo in 30 seconds: search job sites, check your fit, shape your résumé, apply yourself" width="360"></a><br><sub>30-second demo with a made-up sample candidate. Tap it for the full-quality video.</sub></p>
+<p align="center"><a href="docs/applyo-demo.mp4"><img src="docs/applyo-demo.gif" alt="Applyo in under 30 seconds on a phone: résumé first, live job searches, a pasted job, fit, résumé, letter and apply tabs" width="360"></a><br><sub>27-second phone demo with a made-up sample candidate. Tap it for the full-quality video.</sub></p>
 
 ### What it does
 
-1. Add your résumé and the jobs and cities you want. Applyo opens fresh searches on LinkedIn, Naukri, Indeed and 20+ other job sites.
-2. Paste any job post to get an honest fit score, the skills you already show and the ones you're missing.
-3. Get a résumé shaped for that job from your own lines, a cover letter and interview practice. Then you apply yourself.
+1. **You:** upload your résumé (or build one). Applyo fills in your name, phone, email, city, roles, experience and education, and you check one short card.
+2. **Jobs:** pick how recent, tap a role and a city, and open live searches on that country's job sites: LinkedIn, Indeed, Naukri in India, ZipRecruiter and USAJOBS in the US, Reed in the UK, Bayt in the Gulf and 20+ more. Found one? Paste its link or text.
+3. **Fit, Résumé, Letter, Apply, Interview:** each job opens in tabs, one part at a time: an honest fit score with the résumé line behind each match, a résumé shaped for the job from your own lines, a cover letter that sounds like you, then the employer's own page to apply yourself.
+
+On a phone, tabs at the bottom (Me, Jobs, Fit, Apply, More) keep scrolling short. Works for job seekers anywhere: the country you pick sets job sites, currency, paper size (US Letter or A4) and résumé customs.
 
 Your résumé stays in your browser. Applyo never applies for you, and it's free and open source (MIT).
 
@@ -29,13 +31,14 @@ Found a bug or have an idea? [Open an issue](https://github.com/praveenmnair/app
   - Everywhere: LinkedIn, Indeed (local site per country), Glassdoor, Google Jobs and company career pages.
   - India: Naukri, foundit, Instahyre, Shine and Apna.
   - Gulf: Bayt, GulfTalent and Naukrigulf.
-  - UK: Reed and Totaljobs. Germany: StepStone. Europe: EURES. USA: ZipRecruiter. Canada: Job Bank.
+  - USA: ZipRecruiter, USAJOBS, Dice (tech roles), Wellfound and Built In, and Handshake for students and new grads. Canada: Job Bank and Workopolis.
+  - UK: Reed, Totaljobs, CV-Library and GOV.UK Find a job. Ireland: IrishJobs and Jobs.ie. Germany: StepStone. Europe: EURES. Gulf: Dubizzle jobs too.
   - Australia: Seek. Singapore and Southeast Asia: MyCareersFuture and JobStreet. Mexico and Latin America: OCC Mundial and Computrabajo.
   - Remote: We Work Remotely and Remote OK.
   - Boards marked "(via Google)" open a Google search limited to that site, because their own search addresses change without notice.
 - **Found a job? Paste it here:** paste a job's link, or the whole job page (select all, copy, paste), and Applyo fills in the role, company, place, salary, skills and description. Job sites like LinkedIn don't let other web pages read their jobs, so without AI the paste step stays; with AI boost and the visitor's own API key, Applyo tries to read the link itself.
 - Places: every Indian district and major town (Kanyakumari, Nagercoil and so on) and big cities worldwide, about 3,200 in all, and visitors can still type any place.
-- **Student or fresher** mode: simpler questions (degree, college, projects, internships), a starter résumé built from those answers, entry-level and internship searches (including Internshala), first-job tips and interview basics.
+- **Student or fresher** mode (called "student or new grad" outside India): simpler questions (degree, college, projects, internships), a starter résumé built from those answers, entry-level and internship searches (including Internshala), first-job tips and interview basics.
 - **Dashboard:** tiles for saved, approved, applied, interviews, offers, not selected, follow-ups due and skipped jobs. Tap a tile to see the jobs behind it, plus an 8-week chart of jobs saved and applications sent.
 - With AI boost and the visitor's own API key, **Search with AI** looks across all these sites and company career pages, and removes duplicate postings.
 - Paste any job description to get a fit score, the job words you already have, the ones you're missing, and a requirement-by-requirement table.
@@ -61,7 +64,7 @@ Applyo never submits applications by itself, on purpose. It does the heavy lifti
 This note appears on the first screen, in How it works and at every Apply step.
 
 ### Check before you apply
-Tell Applyo your deal-breakers (night shift, service bond and so on) and the languages you work in. Each job then shows warnings for deal-breakers, a language you don't have, a closing date that has passed, and hidden text aimed at AI tools. Jobs with a deal-breaker drop to the end of your swipe deck, and the rest are sorted by fit.
+Tell Applyo your deal-breakers (night shift, service bond and so on) and the languages you work in. Each job then shows warnings for deal-breakers, a language you don't have, a closing date that has passed, work-authorization or visa-sponsorship lines, and hidden text aimed at AI tools. Jobs with a deal-breaker drop to the end of your swipe deck, and the rest are sorted by fit.
 
 ### Résumé check, saving and interview practice
 - A quick résumé check: contact details at the top, clear headings, length and how many of the job's key words you cover.
