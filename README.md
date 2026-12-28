@@ -47,6 +47,8 @@ Found a bug or have an idea? [Open an issue](https://github.com/praveenmnair/app
 - Track every application, and save a backup file.
 - See free courses picked for your gaps.
 - Swipe through saved jobs (right to apply, left to skip), with an animated fit-score ring, a progress bar and small celebrations at each milestone.
+- **Reach out to someone** (on each job's Apply tab): ready messages, filled from your own résumé and the job, for an email to the recruiter or hiring manager, a referral ask to someone who works there, and a LinkedIn connection note under 300 characters. Paste an address you found yourself on the job post or the company's site; Applyo never looks up, lists or stores anyone's email.
+- Job-site links honour **Past 24 hours / week / month** where the site has its own date filter (LinkedIn, Naukri, Indeed, Glassdoor, ZipRecruiter, Dice, Seek, OCC, and Google's site searches), and the Jobs screen names the ones that have none.
 - Follow-up reminders a week after you apply (with a calendar reminder and a ready follow-up message) and interview practice questions.
 - A **Share feedback** button on every screen: visitors type or paste their message, attach screenshots, then send it by email or as a GitHub issue.
 - Languages: English first, plus Hindi, Tamil, Malayalam, Kannada and Spanish, offered by the places the visitor picks (for example Bengaluru offers Hindi and Kannada; Tamil Nadu offers Tamil; Kerala offers Hindi and Malayalam; Mexico offers Spanish).
