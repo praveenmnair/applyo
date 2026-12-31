@@ -28,16 +28,18 @@ Found a bug or have an idea? [Open an issue](https://github.com/praveenmnair/app
 - Pick the jobs and places you want, from long searchable lists.
 - Add your résumé (PDF, Word or text) and, if you like, your LinkedIn PDF. The file is read inside the browser.
 - Open ready-made searches on the main job sites for each place, not only LinkedIn:
-  - Everywhere: LinkedIn, Indeed (local site per country), Glassdoor, Google Jobs and company career pages.
-  - India: Naukri, foundit, Instahyre, Shine and Apna.
+  - Everywhere: LinkedIn, Indeed (local site per country), Glassdoor, HiringCafe, Himalayas (remote), Google Jobs and company career pages. Work at a Startup (YC) for the US, Canada, UK, India and remote searches, and AIJobs.ai for AI and data roles.
+  - India: Naukri, foundit, Instahyre, iimjobs, Cutshort, Wellfound, Shine and Apna, plus hirist for tech roles and Internshala and Unstop for freshers.
   - Gulf: Bayt, GulfTalent and Naukrigulf.
-  - USA: ZipRecruiter, USAJOBS, Dice (tech roles), Wellfound and Built In, and Handshake for students and new grads. Canada: Job Bank and Workopolis.
+  - USA: ZipRecruiter, USAJOBS, Monster, SimplyHired, Adzuna, Dice (tech roles), Wellfound and Built In, and Handshake for students and new grads. Canada: Job Bank, Workopolis, Eluta and Adzuna.
   - UK: Reed, Totaljobs, CV-Library and GOV.UK Find a job. Ireland: IrishJobs and Jobs.ie. Germany: StepStone. Europe: EURES. Gulf: Dubizzle jobs too.
   - Australia: Seek. Singapore and Southeast Asia: MyCareersFuture and JobStreet. Mexico and Latin America: OCC Mundial and Computrabajo.
   - Remote: We Work Remotely and Remote OK.
+  - About 110 countries also get their own national boards and government job services, for example Guardian Jobs (UK), XING and the Bundesagentur (Germany), jobs.ch (Switzerland), France Travail and APEC (France), InfoJobs (Spain, Italy), Pracuj.pl (Poland), JobsDB (Hong Kong, Thailand), GaijinPot and Daijob (Japan), Rozee.pk, Bdjobs, topjobs.lk, Wuzzuf, PNet, Jobberman, BrighterMonday, Catho, Bumeran and Computrabajo across Latin America.
   - Boards marked "(via Google)" open a Google search limited to that site, because their own search addresses change without notice.
 - **Found a job? Paste it here:** paste a job's link, or the whole job page (select all, copy, paste), and Applyo fills in the role, company, place, salary, skills and description. Job sites like LinkedIn don't let other web pages read their jobs, so without AI the paste step stays; with AI boost and the visitor's own API key, Applyo tries to read the link itself.
-- Places: every Indian district and major town (Kanyakumari, Nagercoil and so on) and big cities worldwide, about 3,200 in all, and visitors can still type any place.
+- Places: every Indian district and major town (Kanyakumari, Nagercoil and so on), all 50 US states with their main job cities, and states, provinces or main cities for about 70 more countries, about 3,500 in all. Pick a country and a "state or city" dropdown appears (United States: California, North Carolina and so on), and visitors can still type any place.
+- Country is a dropdown on the Me page and in My details too, and the Current city box suggests cities in your country as you tap it.
 - **Student or fresher** mode (called "student or new grad" outside India): simpler questions (degree, college, projects, internships), a starter résumé built from those answers, entry-level and internship searches (including Internshala), first-job tips and interview basics.
 - **Dashboard:** tiles for saved, approved, applied, interviews, offers, not selected, follow-ups due and skipped jobs. Tap a tile to see the jobs behind it, plus an 8-week chart of jobs saved and applications sent.
 - With AI boost and the visitor's own API key, **Search with AI** looks across all these sites and company career pages, and removes duplicate postings.
