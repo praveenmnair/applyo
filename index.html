@@ -3280,6 +3280,9 @@ function searchLinks(role,place){
   if(remoteish){
     L.push(["We Work Remotely",`https://weworkremotely.com/remote-jobs/search?term=${enc(role).replace(/%20/g,"+")}`]);
     const tag=slug(role).split("-")[0];if(tag)L.push(["Remote OK",`https://remoteok.com/remote-${tag}-jobs`]);
+    L.push(["Remotive",`https://remotive.com/remote-jobs?query=${enc(role)}`]);
+    L.push(["Remote.co",`https://remote.co/remote-jobs/search?searchkeyword=${enc(role)}&useclocation=true`]);
+    if(slug(role))L.push(["Working Nomads",`https://www.workingnomads.com/jobs?tag=${slug(role)}`]);
   }
   const gq=`${role}${fr?" fresher OR entry level":""} jobs${kind==="remote"?" remote":kind==="hybrid"?" hybrid":loc?" in "+loc:""}`;
   L.push(["Google Jobs",`https://www.google.com/search?q=${enc(gq)}&ibp=htl;jobs`]);
