@@ -2,7 +2,7 @@
 
 # Applyo
 
-**Find it. Fit it. Land it.** A free job-search helper that works in any browser, on a phone too. No sign-up, no server, no tracking.
+**Find it. Fit it. Land it.** A free job-search helper that works in any browser, on a phone too. No sign-up, no server, no tracking cookies.
 
 [![Try Applyo free](https://img.shields.io/badge/Try_Applyo-free,_no_sign--up-F26B1D?style=for-the-badge)](https://praveenmnair.github.io/applyo/)
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Applyo&connectorUrl=https%3A%2F%2Fapplyo-mcp.praveenmnair.workers.dev%2Fmcp)
@@ -197,6 +197,10 @@ Open the repository, tap `index.html`, then the pencil icon to edit, or upload a
 The key goes only to `api.anthropic.com`, straight from the visitor's browser. It is forgotten when the tab closes, unless they tick **Remember the key on this device**. **Delete my data** removes it too. The visitor picks the model: Claude Opus 5.6 (default), Claude Sonnet 5.6 or Claude Haiku 5.5. A fit check costs about 5 US cents on Opus and a full rewrite about 11 cents; Sonnet costs about half and Haiku under 1 cent. **Search with AI** uses web search on the key: 1 cent per search plus AI time, usually 20 to 60 cents a run on Opus and much less on Haiku. Web search has to be turned on for the key's Claude Console organization. Every number in an AI-written résumé or letter is checked against the visitor's own résumé, and anything new is flagged.
 
 Because the key sits in the visitor's browser, visitors should use their own key on their own device, and never paste it on a shared computer. As the site owner, don't put your own key in the code.
+
+## Visit counts
+
+The GitHub Pages site counts visits with Cloudflare Web Analytics, which sets no cookies and collects nothing personal. It never runs inside Claude or in a copy opened from your own computer. To turn it off in your own copy, set `cfAnalyticsToken` to `""` in `index.html`.
 
 ## What the free version does and doesn't do
 
