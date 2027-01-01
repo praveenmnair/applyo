@@ -14,12 +14,22 @@
 ### What it does
 
 1. **You:** upload your résumé (or build one). Applyo fills in your name, phone, email, city, roles, experience and education, and you check one short card.
-2. **Jobs:** pick how recent, tap a role and a city, and open live searches on that country's job sites: LinkedIn, Indeed, Naukri in India, ZipRecruiter and USAJOBS in the US, Reed in the UK, Bayt in the Gulf and 20+ more. Found one? Paste its link or text.
+2. **Jobs:** pick how recent, tap a role and a city, and open live searches on that country's job sites: LinkedIn, Indeed, Naukri in India, ZipRecruiter and USAJOBS in the US, Reed in the UK, Bayt in the Gulf, national boards for about 110 countries and remote boards. Found one? Paste its link or text, or upload screenshots, a PDF or a Word file.
 3. **Fit, Résumé, Letter, Apply, Interview:** each job opens in tabs, one part at a time: an honest fit score with the résumé line behind each match, a résumé shaped for the job from your own lines, a cover letter that sounds like you, then the employer's own page to apply yourself.
 
 On a phone, tabs at the bottom (Me, Jobs, Fit, Apply, More) keep scrolling short. Works for job seekers anywhere: the country you pick sets job sites, currency, paper size (US Letter or A4) and résumé customs.
 
 Your résumé stays in your browser. Applyo never applies for you, and it's free and open source (MIT).
+
+### Applyo 1.0 (January 2027)
+
+Everything built so far is version 1.0:
+
+- Résumé-first setup from a PDF, Word or text résumé, or a step-by-step résumé builder with designs, checks and PDF or Word export.
+- Live job searches on your country's trusted job sites, with state and city dropdowns for about 70 countries and national boards for about 110, plus remote boards (Remotive, Remote.co, Working Nomads and more).
+- Add a job by pasting its link or text, or by uploading screenshots (read on your phone), a PDF or a Word file.
+- For each job: an honest fit score, a résumé and cover letter shaped from your own lines, the employer's page to apply yourself, follow-up reminders, reach-out messages and interview practice.
+- Six built-in languages (English, Hindi, Tamil, Malayalam, Kannada, Spanish), a documents checklist, Indian government and bank exams, and an optional AI boost with your own Claude key.
 
 Found a bug or have an idea? [Open an issue](https://github.com/praveenmnair/applyo/issues) or use **Share feedback** inside the app.
 
